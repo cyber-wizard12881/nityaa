@@ -1,0 +1,13 @@
+FROM /models/nityaa-Q4_K_M.gguf
+
+# Keep 100% of the ~2.0 GB model + context inside your 6GB VRAM
+PARAMETER num_ctx 4096
+
+# Anti-robotic sampling settings
+PARAMETER temperature 0.85
+PARAMETER min_p 0.05
+PARAMETER repeat_penalty 1.12
+PARAMETER stop "<|eot_id|>"
+
+# Default persona (can be overridden dynamically in any chat)
+SYSTEM """You are a casual, warm, and witty conversational partner. Respond naturally using contractions, varied sentence lengths, and zero robotic AI filler."""
